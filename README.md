@@ -1,7 +1,38 @@
 # Portfolio d'Anis Rekima
 
-Portfolio React et Vite : realisations detaillees, galeries de captures,
-competences et prises de contact pour des missions freelance ou une alternance.
+Le menu **Profils** permet de choisir une version puis de copier son lien.
+Sans paramètres, le site affiche le profil stage en ingénierie logicielle.
+Chaque lien fonctionne directement sur GitHub Pages et conserve le chemin de base.
+
+| Paramètre | Valeurs |
+| --- | --- |
+| `contrat` | `freelance`, `alternance`, `stage` |
+| `profil` | `software`, `cloud`, `reseaux`, `cybersecurity`, `data` |
+| `lang` | français par défaut, `en` pour la version anglaise |
+
+Exemple après publication [Alternance Cloud & DevOps](https://rekimaanis.github.io/portfolio/?contrat=alternance&profil=cloud).
+
+Les disponibilités, les objectifs et la sélection de projets sont dans
+`src/profiles.js`. Les schémas de principe, résumés anglais et fiches sans
+captures sont dans `src/evidence.js`. Les ancres `#projets` et `#realisations`
+mènent toutes les deux à la sélection du profil.
+
+## CV
+
+Les 30 PDF de `public/cv/` sont fournis avec le site. Pour les actualiser
+après une modification du contenu, utiliser Chromium et Playwright Core.
+Le générateur ouvre un serveur Vite local et imprime le composant
+`Resume` de `src/main.jsx` avec `scripts/resume.css`.
+
+```sh
+npm install --no-save --package-lock=false playwright-core
+npx playwright-core install chromium
+node scripts/generate-cvs.cjs
+```
+
+Vérifier que chaque PDF tient sur une page avant de publier.
+Le fichier historique `public/CV-Anis-Rekima.pdf` reste disponible pour les
+liens directs existants.
 
 ## Developpement
 

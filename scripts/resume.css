@@ -1,0 +1,10 @@
+@page { margin: 11mm 16mm; }
+:root { color-scheme: light; background: white; color: #172620; font: 10pt/1.32 Arial, sans-serif; }
+header { border-top: 4px solid #245342; padding: 9px 0 12px; }
+h1 { font-size: 24pt; }
+h2 { font-size: 15pt; color: #245342; }
+strong { display: block; margin: 3px 0 7px; }
+h3 { font-size: 12pt; border-bottom: 1px solid #aebfb4; color: #245342; margin: 13px 0 6px; padding-bottom: 3px; }
+article + article { margin-top: 7px; }
+small { font-size: 9pt; color: #426654; }
+a { color: #245342; text-decoration: underline; text-underline-offset: 2px; }

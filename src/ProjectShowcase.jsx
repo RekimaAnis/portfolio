@@ -1,8 +1,30 @@
 import React, { useEffect, useRef, useState } from 'react'
 import { ArrowLeft, ArrowRight, ChevronDown, Maximize2, X } from 'lucide-react'
 import { projectCases } from './project-cases'
+import { domain, english, github, t } from './profiles'
+import { additions, evidence, translateCase } from './evidence'
 
-const categories = ['Tous', 'Web & produit', 'Data & IA', 'Mobile', 'Système']
+const projects = [...projectCases.map(project => {
+  const [challenge, flow] = evidence[project.id]
+  return { ...(english ? translateCase(project) : project), challenge, flows: [flow] }
+}), ...additions]
+export const featured = domain.projects.map(id => projects.find(project => project.id === id))
+const selection = t('Sélection', 'Featured')
+const all = t('Tous les projets', 'All projects')
+const categories = [selection, all, ...new Set(projects.map(project => project.category))]
+
+const archive = [
+  ['Trading Bot', 'trading_bot'],
+  ['Multi-chat TCP', 'mutli-chat_TCP'],
+  [t('Application de vote', 'Voting app'), 'Application-vote-JS'],
+  [t('Test d’association implicite', 'Implicit association test'), 'Implicite-Association-Test'],
+  ['Todo List', 'todo_list'],
+  ['Paint', 'Paint'],
+  [t('Jeu de zombie', 'Zombie game'), 'zombie'],
+  ['Retro Mario', 'retro-mario'],
+  [t('Application météo', 'Weather app'), 'meteo'],
+  ['Greedy', 'greedy'],
+]
 
 function ProjectGallery({ project }) {
   const [active, setActive] = useState(0)
@@ -37,22 +59,22 @@ function ProjectGallery({ project }) {
         type="button"
         ref={openerRef}
         onClick={() => setExpanded(true)}
-        aria-label={`Agrandir l’aperçu de ${project.name}`}
+        aria-label={`${t('Agrandir l’aperçu de', 'Expand preview of')} ${project.name}`}
       >
-        <img src={project.images[active]} alt={`${project.name} : aperçu ${active + 1}`} loading="lazy" />
-        <span className="imageExpand"><Maximize2 aria-hidden="true" size={17} /> Agrandir</span>
+        <img src={project.images[active]} alt={`${project.name} : ${t('aperçu', 'preview')} ${active + 1}`} loading="lazy" />
+        <span className="imageExpand"><Maximize2 aria-hidden="true" size={17} /> {t('Agrandir', 'Expand')}</span>
       </button>
       <div className="galleryToolbar">
-        <span>Aperçu {active + 1} / {imageCount}</span>
+        <span>{t('Aperçu', 'Preview')} {active + 1} / {imageCount}</span>
         {imageCount > 1 && <div className="galleryArrows">
-          <button type="button" onClick={() => changeImage(-1)} aria-label={`Aperçu précédent de ${project.name}`} title="Aperçu précédent"><ArrowLeft size={18} /></button>
-          <button type="button" onClick={() => changeImage(1)} aria-label={`Aperçu suivant de ${project.name}`} title="Aperçu suivant"><ArrowRight size={18} /></button>
+          <button type="button" onClick={() => changeImage(-1)} aria-label={`${t('Aperçu précédent de', 'Previous preview of')} ${project.name}`}><ArrowLeft size={18} /></button>
+          <button type="button" onClick={() => changeImage(1)} aria-label={`${t('Aperçu suivant de', 'Next preview of')} ${project.name}`}><ArrowRight size={18} /></button>
         </div>}
       </div>
       <dialog
         className="imageDialog"
         ref={dialogRef}
-        aria-label={`Galerie ${project.name}`}
+        aria-label={`${t('Galerie', 'Gallery')} ${project.name}`}
         onClose={() => setExpanded(false)}
         onClick={(event) => { if (event.target === event.currentTarget) setExpanded(false) }}
         onKeyDown={(event) => {
@@ -62,63 +84,86 @@ function ProjectGallery({ project }) {
       >
         <div className="dialogHeader">
           <span>{project.name} <span className="dialogCount">{active + 1} / {imageCount}</span></span>
-          <button type="button" onClick={() => setExpanded(false)} aria-label="Fermer la galerie" title="Fermer"><X size={22} /></button>
+          <button type="button" onClick={() => setExpanded(false)} aria-label={t('Fermer la galerie', 'Close gallery')} title="Fermer"><X size={22} /></button>
         </div>
-        {expanded && <img src={project.images[active]} alt={`${project.name} : aperçu agrandi ${active + 1}`} />}
+        {expanded && <img src={project.images[active]} alt={`${project.name} : ${t('aperçu agrandi', 'expanded preview')} ${active + 1}`} />}
         {imageCount > 1 && <div className="dialogNavigation">
-          <button type="button" onClick={() => changeImage(-1)} aria-label="Image précédente" title="Image précédente"><ArrowLeft size={22} /></button>
-          <button type="button" onClick={() => changeImage(1)} aria-label="Image suivante" title="Image suivante"><ArrowRight size={22} /></button>
+          <button type="button" onClick={() => changeImage(-1)} aria-label={t('Image précédente', 'Previous image')} title={t('Image précédente', 'Previous image')}><ArrowLeft size={22} /></button>
+          <button type="button" onClick={() => changeImage(1)} aria-label={t('Image suivante', 'Next image')} title={t('Image suivante', 'Next image')}><ArrowRight size={22} /></button>
         </div>}
       </dialog>
     </div>
   )
 }
 
-export default function ProjectShowcase() {
-  const [category, setCategory] = useState('Tous')
-  const visibleProjects = projectCases.filter((project) => category === 'Tous' || project.category === category)
+function Project({ project }) {
+  return (
+    <article className={`caseStudy accent-${project.accent || 'cyan'}`} id={`projet-${project.id}`}>
+      <div className="caseOverview">
+        <span className="caseCategory">{project.category}</span>
+        <h3>{project.name}</h3>
+        <p className="caseType">{project.type}</p>
+        <p className="caseSummary">{project.summary}</p>
+        <div className="projectTags">{project.tags.map(tag => <span key={tag}>{tag}</span>)}</div>
+        {project.source && <a className="source" href={project.source} target="_blank" rel="noreferrer">{t('Voir le code sur GitHub', 'View code on GitHub')} ↗</a>}
+      </div>
+      <div className="casePresentation">
+        {project.images && <ProjectGallery project={project} />}
+        <details className="caseDetails" open={!project.images}>
+          <summary>{t('Défi technique et fonctionnement', 'Technical challenge and design')} <ChevronDown aria-hidden="true" size={19} /></summary>
+          <div className="caseDetailsBody">
+            <p>{project.challenge}</p>
+            {project.flows.map(flow => <div key={flow[0]} className="flow">
+              {flow.map(step => <span key={step}>{step}</span>)}
+            </div>)}
+            {project.features && <>
+              <h4>Le besoin</h4><p>{project.objective}</p>
+              <h4>Fonctionnalités</h4>
+              <ul>{project.features.map(feature => <li key={feature}>{feature}</li>)}</ul>
+              <h4>Architecture technique</h4><p>{project.engineering}</p>
+            </>}
+            {project.note && <p className="caseNote">{project.note}</p>}
+          </div>
+        </details>
+      </div>
+    </article>
+  )
+}
 
+export default function ProjectShowcase() {
+  const [category, setCategory] = useState(location.hash.startsWith('#projet-') ? all : selection)
+  const visible = category === selection ? featured : projects.filter(p => category === all || p.category === category)
   return (
     <section className="section caseSection" id="realisations" aria-labelledby="cases-title">
       <div className="caseHeading">
         <div>
-          <p className="caseEyebrow">Réalisations</p>
-          <h2 id="cases-title">Des applications.<br />Des usages concrets.</h2>
+          <p className="caseEyebrow">{domain.name}</p>
+          <h2 id="cases-title">{t('Mes réalisations', 'Selected work')}</h2>
         </div>
-        <p>Du produit grand public aux outils spécialisés, chaque projet répond à un besoin différent. Voici ce qu’il fait, comment il fonctionne et ce qu’il m’a appris.</p>
+        <p>{domain.skills.join(' · ')}</p>
       </div>
-      <div className="caseFilters" role="group" aria-label="Filtrer les réalisations">
-        {categories.map((item) => (
+      <div className="caseFilters" role="group" aria-label={t('Filtrer les projets', 'Filter projects')}>
+        {categories.map(item => (
           <button key={item} type="button" aria-pressed={category === item} onClick={() => setCategory(item)}>{item}</button>
         ))}
       </div>
-      <p className="caseCount" role="status">{visibleProjects.length} réalisation{visibleProjects.length > 1 ? 's' : ''}</p>
-      <div className="caseList">
-        {visibleProjects.map((project) => (
-          <article className={`caseStudy accent-${project.accent}`} key={project.id} id={`projet-${project.id}`}>
-            <div className="caseOverview">
-              <span className="caseCategory">{project.category}</span>
-              <h3>{project.name}</h3>
-              <p className="caseType">{project.type}</p>
-              <p className="caseSummary">{project.summary}</p>
-              <div className="projectTags">{project.tags.map((tag) => <span key={tag}>{tag}</span>)}</div>
-            </div>
-            <div className="casePresentation">
-              <ProjectGallery project={project} />
-              <details className="caseDetails">
-                <summary>Comprendre le projet <ChevronDown aria-hidden="true" size={19} /></summary>
-                <div className="caseDetailsBody">
-                  <h4>Le besoin</h4><p>{project.objective}</p>
-                  <h4>Ce que permet l’application</h4>
-                  <ul>{project.features.map((feature) => <li key={feature}>{feature}</li>)}</ul>
-                  <h4>La réalisation technique</h4><p>{project.engineering}</p>
-                  <h4>Ce que ce projet démontre</h4><p>{project.demonstrates}</p>
-                  <p className="caseNote">{project.note}</p>
-                </div>
-              </details>
-            </div>
-          </article>
-        ))}
+      <p className="caseCount" role="status">{visible.length} {t('projet', 'project')}{visible.length > 1 ? 's' : ''}</p>
+      {visible.map(project => <Project key={project.id} project={project} />)}
+      {category === all && (
+        <details className="caseDetails">
+          <summary>{t('Archives GitHub', 'GitHub archive')} <ChevronDown size={19} /></summary>
+          <div className="archiveLinks">
+            {archive.map(([name, slug]) => <a key={slug} href={github + '/' + slug}>{name} ↗</a>)}
+          </div>
+        </details>
+      )}
+      <div className="moreProjects">
+        <button className="button buttonGhost" onClick={() => {
+          setCategory(category === all ? selection : all)
+          document.querySelector('.caseFilters button').focus({ preventScroll: true })
+          document.getElementById('realisations').scrollIntoView()
+        }}>{category === all ? t('Retour à la sélection', 'Back to featured') : t('Voir tous mes projets', 'See all projects')}</button>
+        <a href={github}>{t('Autres dépôts GitHub', 'More on GitHub')} ↗</a>
       </div>
     </section>
   )
