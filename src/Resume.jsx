@@ -40,7 +40,7 @@ export default function Resume({ education, experience, mobility, speciality }) 
         <p className="cvLocation">Lille · {mobility}</p>
         <p className="cvContact"><a href={mailto}>{email}</a> · <a href="tel:+33769857745">{phone}</a></p>
         <p><a href={portfolio}>rekimaanis.github.io/portfolio</a> · <a href={github}>GitHub</a></p>
-        <p><a href={linkedin}>linkedin.com/in/anis-rekima-831099263</a></p>
+        <p><a href={linkedin}>{linkedin.replace('https://www.', '')}</a></p>
       </header>
 
       <p className="cvSummary">{summary}</p>

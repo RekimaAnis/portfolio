@@ -81,6 +81,6 @@ export const profileUrl = (mode = contractKey, field = domainKey, en = english) 
   `?contrat=${mode}&profil=${field}${en ? '&lang=en' : ''}`
 export const cvName = `Anis-Rekima-${contractKey}-${domainKey}${english ? '-en' : ''}.pdf`
 export const github = 'https://github.com/RekimaAnis'
-export const linkedin = 'https://www.linkedin.com/in/anis-rekima-831099263/'
+export const linkedin = 'https://www.linkedin.com/in/anis-rekima/'
 export const email = 'anisrekima8@gmail.com'
 export const mailto = 'mailto:' + email + '?subject=' + encodeURIComponent(contract.name + ' — ' + domain.name)
