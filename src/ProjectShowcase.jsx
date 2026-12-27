@@ -15,16 +15,12 @@ const all = t('Tous les projets', 'All projects')
 const categories = [selection, all, ...new Set(projects.map(project => project.category))]
 
 const archive = [
-  ['Trading Bot', 'trading_bot'],
-  ['Multi-chat TCP', 'mutli-chat_TCP'],
-  [t('Application de vote', 'Voting app'), 'Application-vote-JS'],
-  [t('Test d’association implicite', 'Implicit association test'), 'Implicite-Association-Test'],
-  ['Todo List', 'todo_list'],
-  ['Paint', 'Paint'],
-  [t('Jeu de zombie', 'Zombie game'), 'zombie'],
-  ['Retro Mario', 'retro-mario'],
-  [t('Application météo', 'Weather app'), 'meteo'],
-  ['Greedy', 'greedy'],
+  [t('Gestion de groupes étudiants', 'Student group management'), 'todo_list', 'Express · MongoDB'],
+  [t('Jeu de plateau en équipe', 'Team board game project'), 'zombie', 'Java · UML · JUnit'],
+  [t('Comparateur météo', 'Weather comparison'), 'meteo', 'React'],
+  ['Paint', 'Paint', 'Python'],
+  ['Retro Mario', 'retro-mario', 'Unity · C#'],
+  ['Greedy', 'greedy', 'JavaScript'],
 ]
 
 function ProjectGallery({ project }) {
@@ -114,6 +110,22 @@ function ProjectGallery({ project }) {
   )
 }
 
+function ComparisonChart({ chart }) {
+  const max = Math.max(...chart.rows.map(([, count]) => count))
+  return (
+    <figure className="comparison">
+      <figcaption>{chart.title}</figcaption>
+      {chart.rows.map(([mode, count]) => (
+        <div key={mode}>
+          <span>{mode}</span>
+          <span aria-hidden="true"><i style={{ width: `${100 * count / max}%` }} /></span>
+          <strong>{count}</strong>
+        </div>
+      ))}
+    </figure>
+  )
+}
+
 function Project({ project }) {
   return (
     <article className={`caseStudy accent-${project.accent || 'cyan'}`} id={`projet-${project.id}`}>
@@ -123,7 +135,14 @@ function Project({ project }) {
         <p className="caseType">{project.type}</p>
         <p className="caseSummary">{project.summary}</p>
         <div className="projectTags">{project.tags.map(tag => <span key={tag}>{tag}</span>)}</div>
-        {project.source && <a className="source" href={project.source} target="_blank" rel="noreferrer">{project.sourceLabel || t('Voir le code sur GitHub', 'View code on GitHub')} ↗</a>}
+        {project.source && (
+          <div className="projectSources">
+            <a className="source" href={project.source} target="_blank" rel="noreferrer">
+              {project.sourceLabel || t('Voir le code sur GitHub', 'View code on GitHub')} ↗
+            </a>
+            {project.related && <a className="source" href={project.related.href} target="_blank" rel="noreferrer">{project.related.label} ↗</a>}
+          </div>
+        )}
       </div>
       <div className="casePresentation">
         {project.slides && <ProjectGallery project={project} />}
@@ -131,7 +150,8 @@ function Project({ project }) {
           <summary>{t('Défi technique et fonctionnement', 'Technical challenge and design')} <ChevronDown aria-hidden="true" size={19} /></summary>
           <div className="caseDetailsBody">
             <p>{project.challenge}</p>
-            {project.flows.map(flow => <div key={flow[0]} className="flow">
+            {project.chart && <ComparisonChart chart={project.chart} />}
+            {project.flows?.map(flow => <div key={flow[0]} className="flow">
               {flow.map(step => <span key={step}>{step}</span>)}
             </div>)}
             {project.features && <>
@@ -171,7 +191,11 @@ export default function ProjectShowcase() {
         <details className="caseDetails">
           <summary>{t('Archives GitHub', 'GitHub archive')} <ChevronDown size={19} /></summary>
           <div className="archiveLinks">
-            {archive.map(([name, slug]) => <a key={slug} href={github + '/' + slug}>{name} ↗</a>)}
+            {archive.map(([name, slug, stack]) => (
+              <a key={slug} href={github + '/' + slug} target="_blank" rel="noreferrer">
+                {name} ↗ <span>{stack}</span>
+              </a>
+            ))}
           </div>
         </details>
       )}

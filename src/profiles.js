@@ -29,13 +29,18 @@ export const contracts = {
   },
 }
 
+const contractKey = Object.hasOwn(contracts, params.get('contrat')) ? params.get('contrat') : 'stage'
+const freelance = contractKey === 'freelance'
+
 export const domains = {
   software: {
     background: t('Je modélise les besoins avec UML et je structure mes applications en couches pour pouvoir tester les règles métier indépendamment de l’interface.', 'I model requirements with UML and separate application layers so business rules can be tested independently of the interface.'),
     name: t('Ingénierie logicielle', 'Software engineering'),
     goal: t('développer des applications métier, de la conception des API à l’interface utilisateur.', 'build business applications, from API design to user interfaces.'),
-    projects: ['reeme', 'oce', 'heal', 'elite-car'],
-    skills: ['TypeScript · React · Next.js', 'Python · FastAPI · NestJS', 'PostgreSQL · MongoDB · MVVM'],
+    projects: freelance
+      ? ['elite-car', 'reeme', 'association', 'heal']
+      : ['reeme', 'eclipse-collections', 'oce', 'heal'],
+    skills: ['TypeScript · React · Next.js', 'Python · FastAPI · NestJS', freelance ? 'MongoDB · Socket.IO' : 'Java · JUnit 5 · PostgreSQL'],
   },
   cloud: {
     background: t('En master, j’ai utilisé OpenTofu pour créer des machines virtuelles sur OpenStack et Ansible pour y installer Kubernetes.', 'During my master’s programme I used OpenTofu to provision OpenStack virtual machines and Ansible to install Kubernetes.'),
@@ -49,7 +54,7 @@ export const domains = {
     name: t('Systèmes & réseaux', 'Systems & networks'),
     goal: t('développer des services réseau, gérer les connexions simultanées et diagnostiquer les échanges entre systèmes.', 'build network services, handle concurrent connections and diagnose communication issues.'),
     projects: ['chat', 'ansible', 'kubernetes', 'kernel'],
-    skills: ['C · Sockets · TCP/IP', 'Linux · QEMU · x86', 'HAProxy · Kubernetes'],
+    skills: ['C · Java · Sockets · TCP/IP', 'Linux · QEMU · x86', 'HAProxy · Kubernetes'],
   },
   cybersecurity: {
     background: t('J’étudie la sécurité à deux niveaux, avec l’analyse binaire sous Ghidra et Pwndbg et la gestion des autorisations dans les applications web.', 'I study security through binary analysis with Ghidra and Pwndbg and permission management in web applications.'),
@@ -62,13 +67,12 @@ export const domains = {
     background: t('Je travaille sur la préparation des données, la comparaison des modèles et la visualisation des résultats, du notebook Jupyter à l’interface web.', 'I work on data preparation, model comparison and visualisation, from Jupyter notebooks to web interfaces.'),
     name: t('Données & IA', 'Data & AI'),
     goal: t('construire des chaînes de traitement de données, comparer des modèles et rendre leurs résultats lisibles.', 'build data pipelines, compare models and make results easy to interpret.'),
-    projects: ['tweet-sentiment', 'oce', 'cnn', 'minikube'],
-    skills: ['Python · FastAPI · SQL', 'NLP · k-NN · Naive Bayes', 'CNN · Jupyter · Backtesting'],
+    projects: ['tweet-sentiment', 'trix', 'cnn', freelance ? 'minikube' : 'oce'],
+    skills: ['Python · FastAPI · SQL', 'NLP · k-NN · Naive Bayes', 'PyTorch · CNN · Jupyter'],
   },
 }
 
-const contractKey = Object.hasOwn(contracts, params.get('contrat')) ? params.get('contrat') : 'stage'
-const domainKey = Object.hasOwn(domains, params.get('profil')) ? params.get('profil') : 'software'
+export const domainKey = Object.hasOwn(domains, params.get('profil')) ? params.get('profil') : 'software'
 export const contract = contracts[contractKey]
 export const domain = domains[domainKey]
 export const intro = contract.intro + ' ' + domain.goal

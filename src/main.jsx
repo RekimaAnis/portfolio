@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import { ArrowDown, ArrowUpRight, BriefcaseBusiness, ChevronDown, Copy, Download, Eye, Mail, MapPin, Menu, X } from 'lucide-react'
 import './styles.css'
-import ProjectShowcase, { featured } from './ProjectShowcase'
+import ProjectShowcase from './ProjectShowcase'
 import { contract, contracts, domain, domains, english, cvName, email, github, intro, linkedin, mailto, profileUrl, t, title } from './profiles'
 
 document.title = title
@@ -248,38 +248,11 @@ function App() {
   )
 }
 
-function Resume() {
-  const portfolio = 'https://rekimaanis.github.io/portfolio/' + profileUrl()
-  return (
-    <main className="resume" data-file={cvName}>
-      <header>
-        <h1>Anis Rekima</h1>
-        <h2>{contract.name} · {domain.name}</h2>
-        <strong>{contract.dates}</strong>
-        <p>Lille · {mobility} · <a href={mailto}>{email}</a> · +33 7 69 85 77 45</p>
-        <p><a href={portfolio}>rekimaanis.github.io/portfolio</a> · <a href={linkedin}>LinkedIn</a> · <a href={github}>GitHub</a></p>
-      </header>
-      <p>{intro}</p>
-      <h3>{t('Compétences techniques', 'Technical skills')}</h3>
-      <p>{domain.skills.join(' · ')}</p>
-      <p>{domain.background}</p>
-      <h3>{t('Projets sélectionnés', 'Selected projects')}</h3>
-      {featured.map(project => (
-        <article key={project.id}>
-          <h4><a href={project.source || portfolio + '#projet-' + project.id}>{project.name}</a> · {project.type}</h4>
-          <p>{project.challenge}</p>
-          <small>{project.tags.join(' · ')}</small>
-        </article>
-      ))}
-      <h3>{t('Formation', 'Education')}</h3>
-      {education.map(item => <article key={item.title}><b>{item.title}</b> · {item.subtitle} · {item.period}<p>{item.detail}</p></article>)}
-      <h3>{t('Expérience professionnelle', 'Work experience')}</h3>
-      {experience.map(item => <article key={item.title}><b>{item.title}</b> · {item.subtitle} · {item.period}<p>{item.detail}</p></article>)}
-      <h3>{t('Langues', 'Languages')}</h3>
-      <p>{languages}</p>
-    </main>
-  )
+const root = createRoot(document.getElementById('root'))
+if (import.meta.env.DEV && new URLSearchParams(location.search).has('cv')) {
+  import('./Resume').then(({ default: Resume }) => {
+    root.render(<Resume education={education} experience={experience} mobility={mobility} speciality={speciality} />)
+  })
+} else {
+  root.render(<App />)
 }
-
-const previewCV = import.meta.env.DEV && new URLSearchParams(location.search).has('cv')
-createRoot(document.getElementById('root')).render(previewCV ? <Resume /> : <App />)
