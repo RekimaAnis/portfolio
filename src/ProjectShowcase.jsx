@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react'
 import { ArrowLeft, ArrowRight, ChevronDown, Maximize2, X } from 'lucide-react'
+import { dacProjects } from './dac'
 import { projectCases } from './project-cases'
 import { domain, english, github, t } from './profiles'
 import { additions, evidence, translateCase } from './evidence'
@@ -7,7 +8,7 @@ import { additions, evidence, translateCase } from './evidence'
 const projects = [...projectCases.map(project => {
   const [challenge, flow] = evidence[project.id]
   return { ...(english ? translateCase(project) : project), challenge, flows: [flow] }
-}), ...additions]
+}), ...dacProjects, ...additions]
 export const featured = domain.projects.map(id => projects.find(project => project.id === id))
 const selection = t('Sélection', 'Featured')
 const all = t('Tous les projets', 'All projects')
@@ -31,7 +32,9 @@ function ProjectGallery({ project }) {
   const [expanded, setExpanded] = useState(false)
   const dialogRef = useRef(null)
   const openerRef = useRef(null)
-  const imageCount = project.images.length
+  const imageCount = project.slides.length
+  const slide = project.slides[active]
+  const alt = `${project.name} · ${slide.label || t('Aperçu', 'Preview') + ' ' + (active + 1)}`
 
   useEffect(() => {
     if (!expanded) return
@@ -50,10 +53,22 @@ function ProjectGallery({ project }) {
     setActive((index) => (index + direction + imageCount) % imageCount)
   }
 
-  if (!imageCount) return null
-
   return (
     <div className={`caseGallery ${project.id === 'my-ufc' ? 'caseGalleryMobile' : ''}`}>
+      {slide.label && (
+        <div className="galleryStep">
+          <select
+            aria-label={`${t('Étape du projet', 'Project step')} ${project.name}`}
+            value={active}
+            onChange={event => setActive(Number(event.target.value))}
+          >
+            {project.slides.map((step, index) => (
+              <option value={index} key={step.src}>{index + 1}. {step.label}</option>
+            ))}
+          </select>
+          <ChevronDown aria-hidden="true" size={18} />
+        </div>
+      )}
       <button
         className="caseImageButton"
         type="button"
@@ -61,8 +76,8 @@ function ProjectGallery({ project }) {
         onClick={() => setExpanded(true)}
         aria-label={`${t('Agrandir l’aperçu de', 'Expand preview of')} ${project.name}`}
       >
-        <img src={project.images[active]} alt={`${project.name} : ${t('aperçu', 'preview')} ${active + 1}`} loading="lazy" />
-        <span className="imageExpand"><Maximize2 aria-hidden="true" size={17} /> {t('Agrandir', 'Expand')}</span>
+        <img src={slide.src} alt={alt} loading="lazy" />
+        <span className="imageExpand"><Maximize2 aria-hidden="true" size={17} /> {!slide.caption && t('Agrandir', 'Expand')}</span>
       </button>
       <div className="galleryToolbar">
         <span>{t('Aperçu', 'Preview')} {active + 1} / {imageCount}</span>
@@ -71,6 +86,7 @@ function ProjectGallery({ project }) {
           <button type="button" onClick={() => changeImage(1)} aria-label={`${t('Aperçu suivant de', 'Next preview of')} ${project.name}`}><ArrowRight size={18} /></button>
         </div>}
       </div>
+      {slide.caption && <p className="galleryCaption" aria-live="polite">{slide.caption}</p>}
       <dialog
         className="imageDialog"
         ref={dialogRef}
@@ -84,11 +100,13 @@ function ProjectGallery({ project }) {
       >
         <div className="dialogHeader">
           <span>{project.name} <span className="dialogCount">{active + 1} / {imageCount}</span></span>
-          <button type="button" onClick={() => setExpanded(false)} aria-label={t('Fermer la galerie', 'Close gallery')} title="Fermer"><X size={22} /></button>
+          <button type="button" onClick={() => setExpanded(false)} aria-label={t('Fermer la galerie', 'Close gallery')} title={t('Fermer', 'Close')}><X size={22} /></button>
         </div>
-        {expanded && <img src={project.images[active]} alt={`${project.name} : ${t('aperçu agrandi', 'expanded preview')} ${active + 1}`} />}
+        {expanded && <img src={slide.src} alt={alt} />}
+        {slide.caption && <p className="galleryCaption" aria-live="polite">{slide.caption}</p>}
         {imageCount > 1 && <div className="dialogNavigation">
           <button type="button" onClick={() => changeImage(-1)} aria-label={t('Image précédente', 'Previous image')} title={t('Image précédente', 'Previous image')}><ArrowLeft size={22} /></button>
+          {slide.caption && <a href={slide.src} target="_blank" rel="noreferrer">{t('Taille réelle', 'Full size')} ↗</a>}
           <button type="button" onClick={() => changeImage(1)} aria-label={t('Image suivante', 'Next image')} title={t('Image suivante', 'Next image')}><ArrowRight size={22} /></button>
         </div>}
       </dialog>
@@ -105,11 +123,11 @@ function Project({ project }) {
         <p className="caseType">{project.type}</p>
         <p className="caseSummary">{project.summary}</p>
         <div className="projectTags">{project.tags.map(tag => <span key={tag}>{tag}</span>)}</div>
-        {project.source && <a className="source" href={project.source} target="_blank" rel="noreferrer">{t('Voir le code sur GitHub', 'View code on GitHub')} ↗</a>}
+        {project.source && <a className="source" href={project.source} target="_blank" rel="noreferrer">{project.sourceLabel || t('Voir le code sur GitHub', 'View code on GitHub')} ↗</a>}
       </div>
       <div className="casePresentation">
-        {project.images && <ProjectGallery project={project} />}
-        <details className="caseDetails" open={!project.images}>
+        {project.slides && <ProjectGallery project={project} />}
+        <details className="caseDetails" open={!project.slides}>
           <summary>{t('Défi technique et fonctionnement', 'Technical challenge and design')} <ChevronDown aria-hidden="true" size={19} /></summary>
           <div className="caseDetailsBody">
             <p>{project.challenge}</p>

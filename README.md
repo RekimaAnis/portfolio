@@ -43,10 +43,21 @@ npm run dev
 
 ## Captures des projets
 
-Les 21 captures sont dans `public/image/`. Leur association aux sept projets et
-leur ordre d'affichage sont definis dans le champ `captures` de
-`src/project-cases.js`. Ajouter un fichier a ce dossier et son nom a la liste du
-projet pour enrichir une galerie. La premiere image sert d'apercu principal.
+Les 34 captures sont dans `public/image/`. Les 21 captures des sept premières
+galeries sont référencées dans `src/project-cases.js`. Les 13 captures préfixées
+`dac-` proviennent du [dépôt DAC](https://github.com/RekimaAnis/DAC).
+Les libellés, légendes bilingues et liens associés sont dans `src/dac.js`.
+
+| Galerie | Travaux pratiques | Captures |
+| --- | --- | --- |
+| Ansible & MySQL | TP 4 | 2 |
+| OpenTofu | TP 5 | 2 |
+| Minikube | TP 6 | 2 |
+| Kubernetes | TP 7 et 8 | 7 |
+
+Pour enrichir une galerie, vérifier d’abord que le terminal ne montre aucun
+identifiant sensible. Ajouter le PNG au dossier et renseigner son nom dans les
+données du projet. La première image sert d’aperçu principal.
 
 Le site affiche les copies WebP sans perte dans `public/image/webp/`. Pour les
 regenerer apres ajout ou remplacement d'une capture (FFmpeg requis) :

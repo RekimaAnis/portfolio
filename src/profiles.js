@@ -38,17 +38,17 @@ export const domains = {
     skills: ['TypeScript · React · Next.js', 'Python · FastAPI · NestJS', 'PostgreSQL · MongoDB · MVVM'],
   },
   cloud: {
-    background: t('Ma formation couvre aussi la virtualisation avec QEMU et VirtualBox, la gestion d’infrastructures avec Terraform et la configuration avec Ansible.', 'My coursework also covers virtualisation with QEMU and VirtualBox, infrastructure management with Terraform and configuration with Ansible.'),
+    background: t('En master, j’ai utilisé OpenTofu pour créer des machines virtuelles sur OpenStack et Ansible pour y installer Kubernetes.', 'During my master’s programme I used OpenTofu to provision OpenStack virtual machines and Ansible to install Kubernetes.'),
     name: 'Cloud & DevOps',
     goal: t('automatiser les déploiements, isoler les environnements et assurer la persistance des données.', 'automate deployments, isolate environments and manage persistent storage.'),
-    projects: ['kubernetes', 'reeme', 'pipeline', 'oce'],
-    skills: ['Kubernetes · Docker Compose', 'Linux · HAProxy · PostgreSQL', 'GitHub Actions · CI/CD'],
+    projects: ['kubernetes', 'opentofu', 'ansible', 'pipeline'],
+    skills: ['Kubernetes · Docker · Linux', 'OpenStack · OpenTofu · Ansible', 'GitHub Actions · CI/CD'],
   },
   reseaux: {
     background: t('Je complète la programmation de sockets en C par la simulation de réseaux locaux avec Cisco Packet Tracer et la virtualisation sous Linux.', 'I complement C socket programming with local network simulation using Cisco Packet Tracer and virtualisation on Linux.'),
     name: t('Systèmes & réseaux', 'Systems & networks'),
     goal: t('développer des services réseau, gérer les connexions simultanées et diagnostiquer les échanges entre systèmes.', 'build network services, handle concurrent connections and diagnose communication issues.'),
-    projects: ['chat', 'kubernetes', 'kernel', 'reeme'],
+    projects: ['chat', 'ansible', 'kubernetes', 'kernel'],
     skills: ['C · Sockets · TCP/IP', 'Linux · QEMU · x86', 'HAProxy · Kubernetes'],
   },
   cybersecurity: {
@@ -62,7 +62,7 @@ export const domains = {
     background: t('Je travaille sur la préparation des données, la comparaison des modèles et la visualisation des résultats, du notebook Jupyter à l’interface web.', 'I work on data preparation, model comparison and visualisation, from Jupyter notebooks to web interfaces.'),
     name: t('Données & IA', 'Data & AI'),
     goal: t('construire des chaînes de traitement de données, comparer des modèles et rendre leurs résultats lisibles.', 'build data pipelines, compare models and make results easy to interpret.'),
-    projects: ['tweet-sentiment', 'oce', 'cnn'],
+    projects: ['tweet-sentiment', 'oce', 'cnn', 'minikube'],
     skills: ['Python · FastAPI · SQL', 'NLP · k-NN · Naive Bayes', 'CNN · Jupyter · Backtesting'],
   },
 }

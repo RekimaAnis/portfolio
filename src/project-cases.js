@@ -141,5 +141,5 @@ export const projectCases = [
   },
 ].map((project) => ({
   ...project,
-  images: project.captures.map((filename) => `${import.meta.env.BASE_URL}image/webp/${encodeURIComponent(filename.replace(/\.png$/i, '.webp'))}`),
+  slides: project.captures.map((filename) => ({ src: `${import.meta.env.BASE_URL}image/webp/${encodeURIComponent(filename.replace(/\.png$/i, '.webp'))}` })),
 }))

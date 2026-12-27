@@ -33,15 +33,6 @@ export const evidence = {
 
 export const additions = [
   {
-    id: 'kubernetes', name: 'Kubernetes', category: 'Infrastructure',
-    type: t('Cluster à trois nœuds', 'Three-node cluster'),
-    summary: t('J’ai déployé PostgreSQL avec un stockage persistant et configuré la réplication MySQL sur un cluster de trois nœuds.', 'I deployed PostgreSQL with persistent storage and configured MySQL replication on a three-node cluster.'),
-    challenge: t('J’ai dissocié le stockage PostgreSQL du cycle de vie des pods avec des volumes persistants. HAProxy répartit les connexions à MySQL.', 'I decoupled PostgreSQL storage from the pod lifecycle using persistent volumes. HAProxy distributes MySQL connections.'),
-    flows: [['PostgreSQL', 'PVC', 'PV'], ['HAProxy', t('MySQL primaire', 'MySQL primary'), t('Réplique', 'Replica')]],
-    note: t('Tests à documenter : relire une donnée après recréation du pod, puis vérifier sa réplication côté MySQL et le comportement en cas d’indisponibilité.', 'Checks to document include data persistence after pod recreation, MySQL replication and service behaviour during an outage.'),
-    tags: ['Kubernetes', 'PV/PVC', 'MySQL', 'HAProxy'],
-  },
-  {
     id: 'chat', name: t('Serveur de chat', 'Chat server'), category: t('Réseaux', 'Networks'),
     type: t('Communication multiclient en C', 'Multi-client communication in C'),
     summary: t('J’ai développé un serveur de messagerie en C pour étudier les échanges entre plusieurs clients connectés.', 'I built a C messaging server to study communication between connected clients.'),
@@ -81,7 +72,7 @@ export function translateCase(project) {
   const [type, summary, note] = translations[project.id]
   const labels = { 'Web & produit': 'Web & product', 'Data & IA': 'Data & AI', Système: 'Systems', Médias: 'Media', Réservation: 'Booking', Favoris: 'Favourites', Assembleur: 'Assembly' }
   return {
-    id: project.id, images: project.images, accent: project.accent,
+    id: project.id, slides: project.slides, accent: project.accent,
     name: project.id === 'kernel' ? 'x86 kernel' : project.name,
     category: labels[project.category] || project.category,
     tags: project.tags.map(tag => labels[tag] || tag), type, summary, note,
